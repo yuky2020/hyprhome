@@ -1,6 +1,6 @@
-# dotfiles: Hyprland + Noctalia
+# dotfiles-nokde: Hyprland + Noctalia without KDE
 
-My Wayland desktop setup on Arch Linux ([CachyOS](https://cachyos.org)):
+My Wayland desktop setup on Arch Linux ([CachyOS](https://cachyos.org)), moving away from KDE dependencies: KDE can stay installed for a Plasma session, but the Hyprland session should not need it. The KWallet variant lives in [dotfiles](https://github.com/yuky2020/dotfiles).
 
 - **[Hyprland](https://hypr.land)** 0.56: compositor, configured in **Lua** (not `hyprland.conf`)
 - **[Noctalia Shell](https://github.com/noctalia-dev/noctalia-shell)** 5.3: bar, launcher, lock screen, notifications, wallpaper, session menu, with colors taken from the wallpaper
@@ -30,7 +30,7 @@ The Hyprland config is split into modules loaded by `hyprland.lua`:
 | File | Contents |
 |---|---|
 | `monitors.lua` | Monitors and workspace assignment: 1-8 on `DP-1`, 9-10 on `HDMI-A-1` |
-| `autostart.lua` | Starts Noctalia, polkit agent, Sunshine, KWallet unlock |
+| `autostart.lua` | Starts Noctalia, polkit agent, Sunshine, gnome-keyring |
 | `environment.lua` | Cursor (`Oxygen_Zion`) and Qt variables |
 | `lookandfeel.lua` | Gaps, borders, blur, animations, smart gaps |
 | `input.lua` | `it` keyboard layout, 3-finger workspace gesture |
@@ -65,7 +65,8 @@ After installing:
 
 1. Edit `config/hypr/monitors.lua` for your monitors. Run `hyprctl monitors` to see their names.
 2. Put wallpapers in `~/Pictures/Wallpapers`. Noctalia and terminal colors are generated from the wallpaper.
-3. Log out and pick Hyprland in your display manager.
+3. Set up gnome-keyring unlock at login (see [Secrets](#secrets-gnome-keyring)).
+4. Log out and pick Hyprland in your display manager.
 
 Because the files are symlinks, every change made by Noctalia or by hand lands in the repo. A `git commit` saves it.
 
@@ -169,26 +170,36 @@ The scripts work with both the Lua and the classic Hyprland config.
 
 - Cursor: `Oxygen_Zion`, from the `oxygen-cursors` package.
 - Terminal font: JetBrains Mono.
-- `autostart.lua` unlocks KWallet at login via `pam_kwallet_init` (see [KDE components](#kde-components)).
+- `autostart.lua` starts gnome-keyring as Secret Service (see [Secrets](#secrets-gnome-keyring)).
 
-## KDE components
+## Secrets: gnome-keyring
 
-This setup still relies on parts of KDE. A version without them is developed in [dotfiles-nokde](https://github.com/yuky2020/dotfiles-nokde), which replaces KWallet with gnome-keyring. This repo keeps the KWallet variant and is no longer synced automatically.
+The Secret Service (used by Chrome, Insync and other apps through libsecret) is provided by gnome-keyring instead of KWallet. `autostart.lua` runs `gnome-keyring-daemon --start --components=secrets`; it falls back to KWallet only while gnome-keyring is not installed.
+
+Unlock at login with greetd (Noctalia greeter): add two lines to `/etc/pam.d/greetd`, after the `include system-local-login` lines:
+
+```
+auth       optional     pam_gnome_keyring.so
+session    optional     pam_gnome_keyring.so auto_start
+```
+
+Log in with the password (not autologin), otherwise the keyring stays locked. A greetd or Noctalia greeter update can rewrite this file: check it again if apps ask for the keyring password.
+
+KDE stays usable: a Plasma session keeps using KWallet, but from now on the two stores diverge (new secrets saved in Hyprland go to gnome-keyring only).
+
+### Migrating from KWallet
+
+`tools/secret-migration/migrate.py` copies every Secret Service item, including Chrome's `Chrome Safe Storage` key, so Chrome keeps its cookies and logins:
+
+1. In the current session, with KWallet still serving secrets: `python3 tools/secret-migration/migrate.py export`. It writes `items.json` next to the script with mode 600: it holds the secrets in clear.
+2. Install `gnome-keyring`, add the PAM lines above, log out and back in.
+3. `python3 tools/secret-migration/migrate.py import`, then delete `items.json`. Import refuses to run unless the Secret Service is gnome-keyring. Binary secrets are skipped and listed: copy them by hand with `seahorse`.
+4. Restart Chrome.
+
+## Remaining KDE dependencies
 
 | Component | Used for | Where |
 |---|---|---|
-| KWallet (`kwallet`, `kwallet-pam`) | Secret Service for Chrome, Insync and other apps | `autostart.lua`, `/etc/pam.d/greetd` |
 | KDE platform theme | Qt apps styling (`QT_QPA_PLATFORMTHEME`) | `environment.lua` |
 | KDE Connect | Noctalia `kde-connect` plugin | `config/noctalia/plugins.json` |
 | `xdg-desktop-portal-kde` | Floating rule for its dialogs | `rules.lua` |
-
-### KWallet unlock at login (greetd)
-
-`pam_kwallet_init` in `autostart.lua` can only unlock the wallet if PAM captured the login password. With greetd (Noctalia greeter) that needs two lines in `/etc/pam.d/greetd`, after the `include system-local-login` lines:
-
-```
-auth       optional     pam_kwallet5.so
-session    optional     pam_kwallet5.so auto_start
-```
-
-Without them KWallet asks for its password at every login, and Chrome cannot read its saved logins until the wallet is unlocked. The wallet password must match the login password (change it in `kwalletmanager6`). A greetd or Noctalia greeter update can rewrite this file: check it again if the prompt comes back.
