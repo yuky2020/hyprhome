@@ -1,6 +1,6 @@
-# kdetox: Hyprland + Noctalia, detoxed from KDE
+# hyprhome: my self-contained Hyprland desktop
 
-My Wayland desktop setup on Arch Linux ([CachyOS](https://cachyos.org)), moving away from KDE dependencies: KDE can stay installed for a Plasma session, but the Hyprland session should not need it. The KWallet variant lives in [dotfiles](https://github.com/yuky2020/dotfiles).
+My Wayland desktop setup on Arch Linux ([CachyOS](https://cachyos.org)), self-contained around Hyprland: everything the session needs lives here, with no dependency on another desktop. KDE can stay installed for a Plasma session, but Hyprland does not need it (work in progress: see [Remaining KDE dependencies](#remaining-kde-dependencies)). The KWallet variant lives in [dotfiles](https://github.com/yuky2020/dotfiles).
 
 - **[Hyprland](https://hypr.land)** 0.56: compositor, configured in **Lua** (not `hyprland.conf`)
 - **[Noctalia Shell](https://github.com/noctalia-dev/noctalia-shell)** 5.3: bar, launcher, lock screen, notifications, wallpaper, session menu, with colors taken from the wallpaper
