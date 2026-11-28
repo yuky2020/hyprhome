@@ -208,4 +208,4 @@ GNOME (the `gnome` group) is installed as a fallback session. Login stays on gre
 
 Only one KDE component is still used: KDE Connect, by the Noctalia `kde-connect` plugin (`config/noctalia/plugins.json`). It pulls a few KF6 libraries, and `breeze-icons` stays as the Qt icon theme in `qt6ct`.
 
-Migrating from Plasma: the package list removed is in the [dotfiles](https://github.com/yuky2020/dotfiles) history. `oxygen-cursors` belongs to the `plasma` group: reinstall it after removing the group.
+If you remove Plasma with `pacman -Rs $(pacman -Qgq plasma)`, note that `oxygen-cursors` belongs to the `plasma` group: reinstall it afterwards, since Hyprland uses its `Oxygen_Zion` cursor.
