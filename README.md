@@ -1,4 +1,4 @@
-# dotfiles-nokde: Hyprland + Noctalia without KDE
+# kdetox: Hyprland + Noctalia, detoxed from KDE
 
 My Wayland desktop setup on Arch Linux ([CachyOS](https://cachyos.org)), moving away from KDE dependencies: KDE can stay installed for a Plasma session, but the Hyprland session should not need it. The KWallet variant lives in [dotfiles](https://github.com/yuky2020/dotfiles).
 
