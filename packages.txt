@@ -9,7 +9,7 @@ noctalia-qs
 # Apps referenced by keybinds / Noctalia
 alacritty
 ghostty
-thunar
+nautilus
 google-chrome
 
 # Utilities used by keybinds
@@ -25,6 +25,22 @@ flatpak
 # Look and feel
 oxygen-cursors
 ttf-jetbrains-mono
+
+# GTK portal for file pickers (hyprland-portals.conf)
+xdg-desktop-portal-gtk
+
+# Default apps (mimeapps.list)
+loupe
+papers
+gnome-text-editor
+file-roller
+
+# Qt styling (QT_QPA_PLATFORMTHEME=qt6ct)
+qt6ct
+breeze-icons
+
+# Phone integration (Noctalia kde-connect plugin)
+kdeconnect
 
 # Secret Service, unlocked at login by pam_gnome_keyring (autostart.lua)
 gnome-keyring

@@ -41,7 +41,7 @@ hl.window_rule({
 })
 
 -- Float Necessary Windows
-hl.window_rule({ match = { class = "(xdg-desktop-portal-gtk|xdg-desktop-portal-kde|xdg-desktop-portal-hyprland)(.*)" }, float = true })
+hl.window_rule({ match = { class = "(xdg-desktop-portal-gtk|xdg-desktop-portal-gnome|xdg-desktop-portal-hyprland)(.*)" }, float = true })
 hl.window_rule({ match = { class = "(hyprpolkitagent|qt-sudo)(.*)" }, float = true })
 hl.window_rule({ match = { initial_title = "(Rename|File Operation Progress|Extract)(.*)" }, float = true, size = { "(monitor_w*0.25)", "(monitor_h*0.125)" } })
 hl.window_rule({ match = { initial_class = "hyprland-share-picker" }, float = true })

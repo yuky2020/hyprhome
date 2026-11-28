@@ -4,7 +4,7 @@
 
 local terminal = "ghostty"
 local browser = "google-chrome-stable"
-local fileManager = "thunar"
+local fileManager = "nautilus"
 -- NOCTALIA --
 local menu = "noctalia msg panel-toggle launcher"
 local lockscreen = "noctalia msg session lock"

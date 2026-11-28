@@ -1,6 +1,6 @@
 # hyprhome: my self-contained Hyprland desktop
 
-My Wayland desktop setup on Arch Linux ([CachyOS](https://cachyos.org)), self-contained around Hyprland: everything the session needs lives here, with no dependency on another desktop. KDE can stay installed for a Plasma session, but Hyprland does not need it (work in progress: see [Remaining KDE dependencies](#remaining-kde-dependencies)). The KWallet variant lives in [dotfiles](https://github.com/yuky2020/dotfiles).
+My Wayland desktop setup on Arch Linux ([CachyOS](https://cachyos.org)), self-contained around Hyprland: everything the session needs lives here, with no dependency on another desktop. Plasma is gone: GNOME is installed as the fallback session, and Hyprland uses only a few GTK apps from it (see [Default apps](#default-apps)). The KDE/KWallet variant lives in [dotfiles](https://github.com/yuky2020/dotfiles).
 
 - **[Hyprland](https://hypr.land)** 0.56: compositor, configured in **Lua** (not `hyprland.conf`)
 - **[Noctalia Shell](https://github.com/noctalia-dev/noctalia-shell)** 5.3: bar, launcher, lock screen, notifications, wallpaper, session menu, with colors taken from the wallpaper
@@ -104,7 +104,7 @@ Remove everything with `cockpit/install.sh --remove`.
 | `SUPER + Return` | Terminal (alacritty) |
 | `SUPER + D` | Noctalia launcher |
 | `SUPER + W` | Browser |
-| `SUPER + F` | File manager (thunar) |
+| `SUPER + F` | File manager (nautilus) |
 | `SUPER + SHIFT + Q` | Close window |
 | `SUPER + V` | Toggle floating |
 | `SUPER + SHIFT + F` | Fullscreen |
@@ -174,7 +174,7 @@ The scripts work with both the Lua and the classic Hyprland config.
 
 ## Secrets: gnome-keyring
 
-The Secret Service (used by Chrome, Insync and other apps through libsecret) is provided by gnome-keyring instead of KWallet. `autostart.lua` runs `gnome-keyring-daemon --start --components=secrets`; it falls back to KWallet only while gnome-keyring is not installed.
+The Secret Service (used by Chrome, Insync and other apps through libsecret) is provided by gnome-keyring instead of KWallet. `autostart.lua` runs `gnome-keyring-daemon --start --components=secrets`.
 
 Unlock at login with greetd (Noctalia greeter): add two lines to `/etc/pam.d/greetd`, after the `include system-local-login` lines:
 
@@ -185,8 +185,6 @@ session    optional     pam_gnome_keyring.so auto_start
 
 Log in with the password (not autologin), otherwise the keyring stays locked. A greetd or Noctalia greeter update can rewrite this file: check it again if apps ask for the keyring password.
 
-KDE stays usable: a Plasma session keeps using KWallet, but from now on the two stores diverge (new secrets saved in Hyprland go to gnome-keyring only).
-
 ### Migrating from KWallet
 
 `tools/secret-migration/migrate.py` copies every Secret Service item, including Chrome's `Chrome Safe Storage` key, so Chrome keeps its cookies and logins:
@@ -196,10 +194,18 @@ KDE stays usable: a Plasma session keeps using KWallet, but from now on the two 
 3. `python3 tools/secret-migration/migrate.py import`, then delete `items.json`. Import refuses to run unless the Secret Service is gnome-keyring. Binary secrets are skipped and listed: copy them by hand with `seahorse`.
 4. Restart Chrome.
 
-## Remaining KDE dependencies
+## Default apps
 
-| Component | Used for | Where |
-|---|---|---|
-| KDE platform theme | Qt apps styling (`QT_QPA_PLATFORMTHEME`) | `environment.lua` |
-| KDE Connect | Noctalia `kde-connect` plugin | `config/noctalia/plugins.json` |
-| `xdg-desktop-portal-kde` | Floating rule for its dialogs | `rules.lua` |
+`config/mimeapps.list` sets the GNOME apps as defaults: Nautilus (folders), Loupe (images), Papers (PDF and documents), GNOME Text Editor (text and code), File Roller (archives). Change one with `xdg-mime default <app>.desktop <mime/type>`; check with `xdg-mime query default <mime/type>`.
+
+`config/xdg-desktop-portal/hyprland-portals.conf` picks the Hyprland portal first, then GTK (file chooser), with gnome-keyring for secrets.
+
+## GNOME session and login
+
+GNOME (the `gnome` group) is installed as a fallback session. Login stays on greetd with the Noctalia greeter: `gdm` comes with the group but stays disabled.
+
+## KDE leftovers
+
+Only one KDE component is still used: KDE Connect, by the Noctalia `kde-connect` plugin (`config/noctalia/plugins.json`). It pulls a few KF6 libraries, and `breeze-icons` stays as the Qt icon theme in `qt6ct`.
+
+Migrating from Plasma: the package list removed is in the [dotfiles](https://github.com/yuky2020/dotfiles) history. `oxygen-cursors` belongs to the `plasma` group: reinstall it after removing the group.
