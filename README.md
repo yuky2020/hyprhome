@@ -31,7 +31,7 @@ The Hyprland config is split into modules loaded by `hyprland.lua`:
 |---|---|
 | `monitors.lua` | Monitors and workspace assignment: 1-8 on `DP-1`, 9-10 on `HDMI-A-1` |
 | `autostart.lua` | Starts Noctalia, polkit agent, Sunshine, gnome-keyring |
-| `environment.lua` | Cursor (`Oxygen_Zion`) and Qt variables |
+| `environment.lua` | Cursor (`Adwaita`) and Qt variables |
 | `lookandfeel.lua` | Gaps, borders, blur, animations, smart gaps |
 | `input.lua` | `it` keyboard layout, 3-finger workspace gesture |
 | `keybinds.lua` | Keybindings (see below) |
@@ -168,7 +168,7 @@ The scripts work with both the Lua and the classic Hyprland config.
 
 ## Notes
 
-- Cursor: `Oxygen_Zion`, from the `oxygen-cursors` package.
+- Cursor: `Adwaita`, the GNOME default (from `adwaita-cursors`).
 - Terminal font: JetBrains Mono.
 - `autostart.lua` starts gnome-keyring as Secret Service (see [Secrets](#secrets-gnome-keyring)).
 
@@ -207,5 +207,3 @@ GNOME (the `gnome` group) is installed as a fallback session. Login stays on gre
 ## KDE leftovers
 
 Only one KDE component is still used: KDE Connect, by the Noctalia `kde-connect` plugin (`config/noctalia/plugins.json`). It pulls a few KF6 libraries, and `breeze-icons` stays as the Qt icon theme in `qt6ct`.
-
-If you remove Plasma with `pacman -Rs $(pacman -Qgq plasma)`, note that `oxygen-cursors` belongs to the `plasma` group: reinstall it afterwards, since Hyprland uses its `Oxygen_Zion` cursor.

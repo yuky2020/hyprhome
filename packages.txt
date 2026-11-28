@@ -23,7 +23,7 @@ pacman-contrib
 flatpak
 
 # Look and feel
-oxygen-cursors
+adwaita-cursors
 ttf-jetbrains-mono
 
 # GTK portal for file pickers (hyprland-portals.conf)
