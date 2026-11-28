@@ -101,7 +101,7 @@ Remove everything with `cockpit/install.sh --remove`.
 
 | Keys | Action |
 |---|---|
-| `SUPER + Return` | Terminal (alacritty) |
+| `SUPER + Return` | Terminal (ghostty) |
 | `SUPER + D` | Noctalia launcher |
 | `SUPER + W` | Browser |
 | `SUPER + F` | File manager (nautilus) |
