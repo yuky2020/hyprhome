@@ -1,6 +1,15 @@
-# Keybinding di Hyprland
+# Keybinding
 
-Riferimento completo dei tasti definiti in `config/hypr/keybinds.lua`. `SUPER` è il tasto Windows.
+Riferimento completo dei tasti di Hyprland (definiti in `config/hypr/keybinds.lua`) e del client Moonlight. `SUPER` è il tasto Windows.
+
+- [App](#app)
+- [Finestre](#finestre)
+- [Workspace](#workspace)
+- [Sessione e Noctalia](#sessione-e-noctalia)
+- [Screenshot](#screenshot)
+- [Sunshine: monitor virtuale](#sunshine-monitor-virtuale)
+- [Moonlight (client)](#moonlight-client)
+- [Tasti multimediali](#tasti-multimediali)
 
 ## App
 
@@ -60,7 +69,7 @@ Gli screenshot vanno negli appunti (grimblast).
 | `ALT + Stamp` | Finestra attiva |
 | `CTRL + Stamp` | Monitor intero |
 
-## Sunshine / Moonlight
+## Sunshine: monitor virtuale
 
 Servono a portare finestre sul monitor virtuale `HEADLESS` usato dallo streaming (script `~/.local/bin/sunshine-send.sh`).
 
@@ -69,6 +78,48 @@ Servono a portare finestre sul monitor virtuale `HEADLESS` usato dallo streaming
 | `SUPER + ALT + H` | Manda la finestra attiva sul monitor virtuale |
 | `SUPER + ALT + SHIFT + H` | Scegli una finestra da una lista (wofi) e mandala sul monitor virtuale |
 | `SUPER + ALT + B` | Riporta la finestra attiva sul monitor fisico |
+
+## Moonlight (client)
+
+Queste scorciatoie non sono di Hyprland: si usano sul dispositivo da cui guardi lo stream, dentro il client Moonlight.
+
+### Tastiera
+
+| Tasti | Azione |
+|---|---|
+| `CTRL + ALT + SHIFT + Q` | Chiudi lo stream |
+| `CTRL + ALT + SHIFT + Z` | Cattura o rilascia mouse e tastiera |
+| `CTRL + ALT + SHIFT + X` | Passa tra finestra e schermo intero |
+| `CTRL + ALT + SHIFT + M` | Cambia modalità del mouse (relativo per i giochi / assoluto per il desktop) |
+| `CTRL + ALT + SHIFT + S` | Mostra/nascondi le statistiche dello stream |
+| `CTRL + ALT + SHIFT + V` | Incolla come testo digitato gli appunti locali |
+| `CTRL + ALT + SHIFT + D` | Riduci a icona il client |
+| `CTRL + ALT + SHIFT + C` | Mostra/nascondi il cursore locale (modalità mouse da desktop) |
+| `CTRL + ALT + SHIFT + L` | Blocca il puntatore dentro l'area video (richiede "Optimize mouse for remote desktop") |
+
+Il gioco resta aperto sul PC quando chiudi lo stream con `Q`.
+
+### Controller
+
+| Tasti | Azione |
+|---|---|
+| `Start + Select + L1 + R1` | Chiudi lo stream |
+| `Start` tenuto premuto | Attiva/disattiva il controller come mouse |
+
+### App dello stream
+
+Si scelgono dalla lista di Moonlight. Ognuna si apre a schermo intero sul monitor virtuale.
+
+| App | Cosa avvia |
+|---|---|
+| Desktop | Il desktop di Hyprland sul monitor virtuale |
+| Low Res Desktop | Voce di default di Sunshine: usa `xrandr`, che su Wayland non ha effetto, quindi oggi equivale a Desktop |
+| Steam Big Picture | Steam in modalità Big Picture, da usare con il controller |
+| Heroic (console) | Heroic Games Launcher a schermo intero, da usare con il controller |
+| ARC Raiders | Il gioco direttamente da Steam |
+| The Witcher 3 | Il gioco direttamente da Steam |
+
+Quando chiudi lo stream, Steam Big Picture e Heroic vengono chiusi anche sul PC.
 
 ## Tasti multimediali
 
