@@ -97,7 +97,7 @@ Remove everything with `cockpit/install.sh --remove`.
 
 ## Main keybindings
 
-`SUPER` is the main modifier.
+`SUPER` is the main modifier. Full list (in Italian), including focus, mouse, scratchpad and media keys: [KEYBINDS.md](KEYBINDS.md).
 
 | Keys | Action |
 |---|---|
